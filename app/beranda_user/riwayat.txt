@@ -1,0 +1,67 @@
+import { useEffect, useRef } from 'react';
+import { Text, View } from 'react-native';
+import {
+  CopilotStep,
+  useCopilot,
+  walkthroughable,
+} from 'react-native-copilot';
+
+const WalkView = walkthroughable(View);
+
+export default function Riwayat() {
+  const { start, copilotEvents } = useCopilot();
+  const startedRef = useRef(false);
+
+  useEffect(() => {
+    const sub = copilotEvents.on('stepChange', (step) => {
+    });
+
+    return () => sub?.remove();
+  }, []);
+
+  return (
+    <View
+      style={{ padding: 20 }}
+      onLayout={() => {
+        if (!startedRef.current) {
+          startedRef.current = true;
+          setTimeout(() => {
+            start();
+          }, 600);
+        }
+      }}
+    >
+      <CopilotStep
+        text="Ini saldo anda"
+        order={1}
+        name="information"
+      >
+        <WalkView
+          style={{
+            padding: 14,
+            backgroundColor: '#fff',
+            borderRadius: 12,
+          }}
+        >
+          <Text style={{ fontWeight: '700' }}>Saldo: Rp 0</Text>
+        </WalkView>
+      </CopilotStep>
+      <CopilotStep
+        text="Ini riwayat pembayaran kamu"
+        order={2}
+        name="payment"
+      >
+        <WalkView
+          style={{
+            padding: 14,
+            backgroundColor: '#fff',
+            borderRadius: 12,
+          }}
+        >
+          <Text style={{ fontWeight: '700' }}>Rp 150.000</Text>
+          <Text style={{ color: '#666' }}>12 Des 2025</Text>
+        </WalkView>
+      </CopilotStep>
+    </View>
+  );
+}
